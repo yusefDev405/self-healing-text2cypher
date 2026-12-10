@@ -9,7 +9,7 @@ description = "Self-healing Text-to-Cypher for GraphRAG: QLoRA fine-tuning + sch
 readme = "README.md"
 license = { text = "MIT" }
 authors = [
-  { name = "yusefdevel0per" }
+  { name = "yusefDev405" }
 ]
 requires-python = ">=3.10"
 keywords = [

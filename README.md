@@ -106,7 +106,7 @@ Trained `PyTorchCypherSeq2Seq` on `data/train.jsonl` (255 queries, 85 epochs, **
 ### 1. Install & Run Local PyTorch Benchmark (No Docker or API Keys Needed)
 
 ```bash
-git clone https://github.com/yusefdevel0per/self-healing-text2cypher.git
+git clone https://github.com/yusefDev405/self-healing-text2cypher.git
 cd self-healing-text2cypher
 pip install -e ".[dev]"
 
@@ -183,4 +183,4 @@ self-healing-text2cypher/
 
 ## License
 
-MIT License — Copyright (c) 2026 [yusefdevel0per](LICENSE).
+MIT License — Copyright (c) 2026 [yusefDev405](LICENSE).
