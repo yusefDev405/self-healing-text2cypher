@@ -1,0 +1,39 @@
+experiment_name: local_pytorch_seq2seq_benchmark
+seed: 42
+
+data:
+  graphs_path: data/graphs.json
+  train_path: data/train.jsonl
+  test_path: data/test.jsonl
+  train_per_domain: 55
+  test_per_domain: 25
+
+model:
+  architecture: bigru_luong_pointer_seq2seq
+  embedding_dim: 128
+  hidden_dim: 256
+  num_layers: 1
+  dropout: 0.25
+  max_src_len: 192
+  max_tgt_len: 64
+  use_copy_gate: true
+
+training:
+  epochs: 85
+  batch_size: 32
+  learning_rate: 0.003
+  weight_decay: 0.0005
+  teacher_forcing_start: 1.0
+  teacher_forcing_end: 1.0
+  grad_clip: 1.0
+  label_smoothing: 0.0
+  checkpoint_path: checkpoints/pytorch_seq2seq.pt
+
+healing:
+  max_repair_turns: 3
+  allow_empty_result_repair: true
+  enable_entity_fuzzy_hint: true
+
+evaluation:
+  output_dir: results
+  figures_dir: figures

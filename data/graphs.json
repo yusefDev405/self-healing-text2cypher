@@ -1,0 +1,2787 @@
+{
+  "AcademicCitations": {
+    "schema": {
+      "domain": "AcademicCitations",
+      "description": "Scholarly knowledge graph of authors, papers, publication venues, topics, and research grants.",
+      "nodes": {
+        "Author": {
+          "label": "Author",
+          "properties": {
+            "name": "str",
+            "affiliation": "str",
+            "h_index": "int",
+            "country": "str"
+          }
+        },
+        "Paper": {
+          "label": "Paper",
+          "properties": {
+            "title": "str",
+            "year": "int",
+            "citations": "int",
+            "open_access": "bool"
+          }
+        },
+        "Venue": {
+          "label": "Venue",
+          "properties": {
+            "name": "str",
+            "tier": "str",
+            "type": "str",
+            "impact_factor": "float"
+          }
+        },
+        "Topic": {
+          "label": "Topic",
+          "properties": {
+            "name": "str",
+            "field": "str"
+          }
+        },
+        "Grant": {
+          "label": "Grant",
+          "properties": {
+            "code": "str",
+            "agency": "str",
+            "amount_usd": "int"
+          }
+        }
+      },
+      "relationships": [
+        {
+          "rel_type": "AUTHORED",
+          "source_label": "Author",
+          "target_label": "Paper",
+          "properties": {
+            "position": "int",
+            "corresponding": "bool"
+          }
+        },
+        {
+          "rel_type": "APPEARS_IN",
+          "source_label": "Paper",
+          "target_label": "Venue",
+          "properties": {
+            "pages": "str"
+          }
+        },
+        {
+          "rel_type": "CITES",
+          "source_label": "Paper",
+          "target_label": "Paper",
+          "properties": {
+            "section": "str"
+          }
+        },
+        {
+          "rel_type": "COVERS",
+          "source_label": "Paper",
+          "target_label": "Topic",
+          "properties": {
+            "relevance": "float"
+          }
+        },
+        {
+          "rel_type": "FUNDED_BY",
+          "source_label": "Paper",
+          "target_label": "Grant",
+          "properties": {}
+        }
+      ]
+    },
+    "nodes": [
+      {
+        "id": "auth_1",
+        "label": "Author",
+        "properties": {
+          "name": "Elena Rostova",
+          "affiliation": "MIT",
+          "h_index": 42,
+          "country": "USA"
+        }
+      },
+      {
+        "id": "auth_2",
+        "label": "Author",
+        "properties": {
+          "name": "Marcus Vance",
+          "affiliation": "Stanford",
+          "h_index": 38,
+          "country": "USA"
+        }
+      },
+      {
+        "id": "auth_3",
+        "label": "Author",
+        "properties": {
+          "name": "Kenji Takahashi",
+          "affiliation": "University of Tokyo",
+          "h_index": 31,
+          "country": "Japan"
+        }
+      },
+      {
+        "id": "auth_4",
+        "label": "Author",
+        "properties": {
+          "name": "Priya Nair",
+          "affiliation": "ETH Zurich",
+          "h_index": 29,
+          "country": "Switzerland"
+        }
+      },
+      {
+        "id": "auth_5",
+        "label": "Author",
+        "properties": {
+          "name": "Lukas Weber",
+          "affiliation": "TU Munich",
+          "h_index": 24,
+          "country": "Germany"
+        }
+      },
+      {
+        "id": "auth_6",
+        "label": "Author",
+        "properties": {
+          "name": "Sofia Alvarez",
+          "affiliation": "Oxford",
+          "h_index": 35,
+          "country": "UK"
+        }
+      },
+      {
+        "id": "auth_7",
+        "label": "Author",
+        "properties": {
+          "name": "Amir Haddad",
+          "affiliation": "McGill",
+          "h_index": 27,
+          "country": "Canada"
+        }
+      },
+      {
+        "id": "auth_8",
+        "label": "Author",
+        "properties": {
+          "name": "Claire Moreau",
+          "affiliation": "INRIA",
+          "h_index": 33,
+          "country": "France"
+        }
+      },
+      {
+        "id": "auth_9",
+        "label": "Author",
+        "properties": {
+          "name": "Daniel Kim",
+          "affiliation": "KAIST",
+          "h_index": 22,
+          "country": "South Korea"
+        }
+      },
+      {
+        "id": "auth_10",
+        "label": "Author",
+        "properties": {
+          "name": "Hannah Lindqvist",
+          "affiliation": "KTH",
+          "h_index": 19,
+          "country": "Sweden"
+        }
+      },
+      {
+        "id": "ven_1",
+        "label": "Venue",
+        "properties": {
+          "name": "NeurIPS",
+          "tier": "A*",
+          "type": "Conference",
+          "impact_factor": 12.4
+        }
+      },
+      {
+        "id": "ven_2",
+        "label": "Venue",
+        "properties": {
+          "name": "ICML",
+          "tier": "A*",
+          "type": "Conference",
+          "impact_factor": 11.8
+        }
+      },
+      {
+        "id": "ven_3",
+        "label": "Venue",
+        "properties": {
+          "name": "ACL",
+          "tier": "A*",
+          "type": "Conference",
+          "impact_factor": 10.6
+        }
+      },
+      {
+        "id": "ven_4",
+        "label": "Venue",
+        "properties": {
+          "name": "ICLR",
+          "tier": "A*",
+          "type": "Conference",
+          "impact_factor": 11.2
+        }
+      },
+      {
+        "id": "ven_5",
+        "label": "Venue",
+        "properties": {
+          "name": "KDD",
+          "tier": "A*",
+          "type": "Conference",
+          "impact_factor": 9.5
+        }
+      },
+      {
+        "id": "ven_6",
+        "label": "Venue",
+        "properties": {
+          "name": "Nature Machine Intelligence",
+          "tier": "A*",
+          "type": "Journal",
+          "impact_factor": 18.8
+        }
+      },
+      {
+        "id": "top_1",
+        "label": "Topic",
+        "properties": {
+          "name": "GraphRAG",
+          "field": "Knowledge Retrieval"
+        }
+      },
+      {
+        "id": "top_2",
+        "label": "Topic",
+        "properties": {
+          "name": "Semantic Parsing",
+          "field": "NLP"
+        }
+      },
+      {
+        "id": "top_3",
+        "label": "Topic",
+        "properties": {
+          "name": "QLoRA Fine-Tuning",
+          "field": "Efficient ML"
+        }
+      },
+      {
+        "id": "top_4",
+        "label": "Topic",
+        "properties": {
+          "name": "Hallucination Mitigation",
+          "field": "Trustworthy AI"
+        }
+      },
+      {
+        "id": "top_5",
+        "label": "Topic",
+        "properties": {
+          "name": "Knowledge Graphs",
+          "field": "Data Management"
+        }
+      },
+      {
+        "id": "top_6",
+        "label": "Topic",
+        "properties": {
+          "name": "Code Generation",
+          "field": "Program Synthesis"
+        }
+      },
+      {
+        "id": "gr_1",
+        "label": "Grant",
+        "properties": {
+          "code": "NSF-23104",
+          "agency": "NSF",
+          "amount_usd": 850000
+        }
+      },
+      {
+        "id": "gr_2",
+        "label": "Grant",
+        "properties": {
+          "code": "ERC-99412",
+          "agency": "ERC",
+          "amount_usd": 1200000
+        }
+      },
+      {
+        "id": "gr_3",
+        "label": "Grant",
+        "properties": {
+          "code": "DARPA-HR01",
+          "agency": "DARPA",
+          "amount_usd": 1500000
+        }
+      },
+      {
+        "id": "gr_4",
+        "label": "Grant",
+        "properties": {
+          "code": "JST-4409",
+          "agency": "JST",
+          "amount_usd": 420000
+        }
+      },
+      {
+        "id": "pap_1",
+        "label": "Paper",
+        "properties": {
+          "title": "Self-Healing Cypher Generation for GraphRAG",
+          "year": 2024,
+          "citations": 145,
+          "open_access": true
+        }
+      },
+      {
+        "id": "pap_2",
+        "label": "Paper",
+        "properties": {
+          "title": "Schema-Guided Query Repair in Property Graphs",
+          "year": 2024,
+          "citations": 92,
+          "open_access": true
+        }
+      },
+      {
+        "id": "pap_3",
+        "label": "Paper",
+        "properties": {
+          "title": "Quantized Low-Rank Adaptation for Semantic Parsing",
+          "year": 2023,
+          "citations": 310,
+          "open_access": true
+        }
+      },
+      {
+        "id": "pap_4",
+        "label": "Paper",
+        "properties": {
+          "title": "Detecting Relation Hallucinations in Neural Text2Cypher",
+          "year": 2023,
+          "citations": 178,
+          "open_access": false
+        }
+      },
+      {
+        "id": "pap_5",
+        "label": "Paper",
+        "properties": {
+          "title": "Multi-Hop Knowledge Graph Retrieval at Scale",
+          "year": 2022,
+          "citations": 420,
+          "open_access": true
+        }
+      },
+      {
+        "id": "pap_6",
+        "label": "Paper",
+        "properties": {
+          "title": "Execution-Feedback Loops for Structured Query Synthesis",
+          "year": 2025,
+          "citations": 64,
+          "open_access": true
+        }
+      },
+      {
+        "id": "pap_7",
+        "label": "Paper",
+        "properties": {
+          "title": "Contrastive Schema Linking for Compact Language Models",
+          "year": 2023,
+          "citations": 130,
+          "open_access": false
+        }
+      },
+      {
+        "id": "pap_8",
+        "label": "Paper",
+        "properties": {
+          "title": "Benchmarking Open-Weights Models on Neo4j Workloads",
+          "year": 2024,
+          "citations": 87,
+          "open_access": true
+        }
+      },
+      {
+        "id": "pap_9",
+        "label": "Paper",
+        "properties": {
+          "title": "Neural AST Verification for Safe Graph Queries",
+          "year": 2022,
+          "citations": 215,
+          "open_access": false
+        }
+      },
+      {
+        "id": "pap_10",
+        "label": "Paper",
+        "properties": {
+          "title": "Subgraph Isomorphism Meets Dense Retrieval",
+          "year": 2021,
+          "citations": 510,
+          "open_access": true
+        }
+      },
+      {
+        "id": "pap_11",
+        "label": "Paper",
+        "properties": {
+          "title": "Compact Adapters Outperform Zero-Shot Prompting on Cypher",
+          "year": 2025,
+          "citations": 48,
+          "open_access": true
+        }
+      },
+      {
+        "id": "pap_12",
+        "label": "Paper",
+        "properties": {
+          "title": "Directed Edge Disambiguation in Enterprise Graphs",
+          "year": 2023,
+          "citations": 74,
+          "open_access": false
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "ac_auth_1",
+        "rel_type": "AUTHORED",
+        "source_id": "auth_1",
+        "target_id": "pap_1",
+        "properties": {
+          "position": 1,
+          "corresponding": true
+        }
+      },
+      {
+        "id": "ac_auth_2",
+        "rel_type": "AUTHORED",
+        "source_id": "auth_2",
+        "target_id": "pap_1",
+        "properties": {
+          "position": 2,
+          "corresponding": false
+        }
+      },
+      {
+        "id": "ac_auth_3",
+        "rel_type": "AUTHORED",
+        "source_id": "auth_1",
+        "target_id": "pap_2",
+        "properties": {
+          "position": 1,
+          "corresponding": true
+        }
+      },
+      {
+        "id": "ac_auth_4",
+        "rel_type": "AUTHORED",
+        "source_id": "auth_4",
+        "target_id": "pap_2",
+        "properties": {
+          "position": 2,
+          "corresponding": false
+        }
+      },
+      {
+        "id": "ac_auth_5",
+        "rel_type": "AUTHORED",
+        "source_id": "auth_2",
+        "target_id": "pap_3",
+        "properties": {
+          "position": 1,
+          "corresponding": true
+        }
+      },
+      {
+        "id": "ac_auth_6",
+        "rel_type": "AUTHORED",
+        "source_id": "auth_3",
+        "target_id": "pap_3",
+        "properties": {
+          "position": 2,
+          "corresponding": false
+        }
+      },
+      {
+        "id": "ac_auth_7",
+        "rel_type": "AUTHORED",
+        "source_id": "auth_6",
+        "target_id": "pap_4",
+        "properties": {
+          "position": 1,
+          "corresponding": true
+        }
+      },
+      {
+        "id": "ac_auth_8",
+        "rel_type": "AUTHORED",
+        "source_id": "auth_1",
+        "target_id": "pap_4",
+        "properties": {
+          "position": 2,
+          "corresponding": false
+        }
+      },
+      {
+        "id": "ac_auth_9",
+        "rel_type": "AUTHORED",
+        "source_id": "auth_3",
+        "target_id": "pap_5",
+        "properties": {
+          "position": 1,
+          "corresponding": true
+        }
+      },
+      {
+        "id": "ac_auth_10",
+        "rel_type": "AUTHORED",
+        "source_id": "auth_8",
+        "target_id": "pap_5",
+        "properties": {
+          "position": 2,
+          "corresponding": false
+        }
+      },
+      {
+        "id": "ac_auth_11",
+        "rel_type": "AUTHORED",
+        "source_id": "auth_4",
+        "target_id": "pap_6",
+        "properties": {
+          "position": 1,
+          "corresponding": true
+        }
+      },
+      {
+        "id": "ac_auth_12",
+        "rel_type": "AUTHORED",
+        "source_id": "auth_5",
+        "target_id": "pap_6",
+        "properties": {
+          "position": 2,
+          "corresponding": false
+        }
+      },
+      {
+        "id": "ac_auth_13",
+        "rel_type": "AUTHORED",
+        "source_id": "auth_7",
+        "target_id": "pap_7",
+        "properties": {
+          "position": 1,
+          "corresponding": true
+        }
+      },
+      {
+        "id": "ac_auth_14",
+        "rel_type": "AUTHORED",
+        "source_id": "auth_6",
+        "target_id": "pap_7",
+        "properties": {
+          "position": 2,
+          "corresponding": false
+        }
+      },
+      {
+        "id": "ac_auth_15",
+        "rel_type": "AUTHORED",
+        "source_id": "auth_8",
+        "target_id": "pap_8",
+        "properties": {
+          "position": 1,
+          "corresponding": true
+        }
+      },
+      {
+        "id": "ac_auth_16",
+        "rel_type": "AUTHORED",
+        "source_id": "auth_9",
+        "target_id": "pap_8",
+        "properties": {
+          "position": 2,
+          "corresponding": false
+        }
+      },
+      {
+        "id": "ac_auth_17",
+        "rel_type": "AUTHORED",
+        "source_id": "auth_5",
+        "target_id": "pap_9",
+        "properties": {
+          "position": 1,
+          "corresponding": true
+        }
+      },
+      {
+        "id": "ac_auth_18",
+        "rel_type": "AUTHORED",
+        "source_id": "auth_7",
+        "target_id": "pap_9",
+        "properties": {
+          "position": 2,
+          "corresponding": false
+        }
+      },
+      {
+        "id": "ac_auth_19",
+        "rel_type": "AUTHORED",
+        "source_id": "auth_2",
+        "target_id": "pap_10",
+        "properties": {
+          "position": 1,
+          "corresponding": true
+        }
+      },
+      {
+        "id": "ac_auth_20",
+        "rel_type": "AUTHORED",
+        "source_id": "auth_6",
+        "target_id": "pap_10",
+        "properties": {
+          "position": 2,
+          "corresponding": false
+        }
+      },
+      {
+        "id": "ac_auth_21",
+        "rel_type": "AUTHORED",
+        "source_id": "auth_9",
+        "target_id": "pap_11",
+        "properties": {
+          "position": 1,
+          "corresponding": true
+        }
+      },
+      {
+        "id": "ac_auth_22",
+        "rel_type": "AUTHORED",
+        "source_id": "auth_1",
+        "target_id": "pap_11",
+        "properties": {
+          "position": 2,
+          "corresponding": false
+        }
+      },
+      {
+        "id": "ac_auth_23",
+        "rel_type": "AUTHORED",
+        "source_id": "auth_10",
+        "target_id": "pap_12",
+        "properties": {
+          "position": 1,
+          "corresponding": true
+        }
+      },
+      {
+        "id": "ac_auth_24",
+        "rel_type": "AUTHORED",
+        "source_id": "auth_5",
+        "target_id": "pap_12",
+        "properties": {
+          "position": 2,
+          "corresponding": false
+        }
+      },
+      {
+        "id": "ac_ven_1",
+        "rel_type": "APPEARS_IN",
+        "source_id": "pap_1",
+        "target_id": "ven_1",
+        "properties": {
+          "pages": "101-114"
+        }
+      },
+      {
+        "id": "ac_ven_2",
+        "rel_type": "APPEARS_IN",
+        "source_id": "pap_2",
+        "target_id": "ven_3",
+        "properties": {
+          "pages": "220-232"
+        }
+      },
+      {
+        "id": "ac_ven_3",
+        "rel_type": "APPEARS_IN",
+        "source_id": "pap_3",
+        "target_id": "ven_2",
+        "properties": {
+          "pages": "45-58"
+        }
+      },
+      {
+        "id": "ac_ven_4",
+        "rel_type": "APPEARS_IN",
+        "source_id": "pap_4",
+        "target_id": "ven_3",
+        "properties": {
+          "pages": "88-99"
+        }
+      },
+      {
+        "id": "ac_ven_5",
+        "rel_type": "APPEARS_IN",
+        "source_id": "pap_5",
+        "target_id": "ven_5",
+        "properties": {
+          "pages": "312-324"
+        }
+      },
+      {
+        "id": "ac_ven_6",
+        "rel_type": "APPEARS_IN",
+        "source_id": "pap_6",
+        "target_id": "ven_4",
+        "properties": {
+          "pages": "12-26"
+        }
+      },
+      {
+        "id": "ac_ven_7",
+        "rel_type": "APPEARS_IN",
+        "source_id": "pap_7",
+        "target_id": "ven_3",
+        "properties": {
+          "pages": "401-413"
+        }
+      },
+      {
+        "id": "ac_ven_8",
+        "rel_type": "APPEARS_IN",
+        "source_id": "pap_8",
+        "target_id": "ven_1",
+        "properties": {
+          "pages": "510-523"
+        }
+      },
+      {
+        "id": "ac_ven_9",
+        "rel_type": "APPEARS_IN",
+        "source_id": "pap_9",
+        "target_id": "ven_2",
+        "properties": {
+          "pages": "612-625"
+        }
+      },
+      {
+        "id": "ac_ven_10",
+        "rel_type": "APPEARS_IN",
+        "source_id": "pap_10",
+        "target_id": "ven_6",
+        "properties": {
+          "pages": "19-34"
+        }
+      },
+      {
+        "id": "ac_ven_11",
+        "rel_type": "APPEARS_IN",
+        "source_id": "pap_11",
+        "target_id": "ven_4",
+        "properties": {
+          "pages": "77-90"
+        }
+      },
+      {
+        "id": "ac_ven_12",
+        "rel_type": "APPEARS_IN",
+        "source_id": "pap_12",
+        "target_id": "ven_5",
+        "properties": {
+          "pages": "140-152"
+        }
+      },
+      {
+        "id": "ac_top_1",
+        "rel_type": "COVERS",
+        "source_id": "pap_1",
+        "target_id": "top_1",
+        "properties": {
+          "relevance": 0.96
+        }
+      },
+      {
+        "id": "ac_top_2",
+        "rel_type": "COVERS",
+        "source_id": "pap_1",
+        "target_id": "top_2",
+        "properties": {
+          "relevance": 0.89
+        }
+      },
+      {
+        "id": "ac_top_3",
+        "rel_type": "COVERS",
+        "source_id": "pap_2",
+        "target_id": "top_1",
+        "properties": {
+          "relevance": 0.91
+        }
+      },
+      {
+        "id": "ac_top_4",
+        "rel_type": "COVERS",
+        "source_id": "pap_2",
+        "target_id": "top_5",
+        "properties": {
+          "relevance": 0.85
+        }
+      },
+      {
+        "id": "ac_top_5",
+        "rel_type": "COVERS",
+        "source_id": "pap_3",
+        "target_id": "top_3",
+        "properties": {
+          "relevance": 0.98
+        }
+      },
+      {
+        "id": "ac_top_6",
+        "rel_type": "COVERS",
+        "source_id": "pap_3",
+        "target_id": "top_2",
+        "properties": {
+          "relevance": 0.82
+        }
+      },
+      {
+        "id": "ac_top_7",
+        "rel_type": "COVERS",
+        "source_id": "pap_4",
+        "target_id": "top_4",
+        "properties": {
+          "relevance": 0.95
+        }
+      },
+      {
+        "id": "ac_top_8",
+        "rel_type": "COVERS",
+        "source_id": "pap_4",
+        "target_id": "top_2",
+        "properties": {
+          "relevance": 0.88
+        }
+      },
+      {
+        "id": "ac_top_9",
+        "rel_type": "COVERS",
+        "source_id": "pap_5",
+        "target_id": "top_5",
+        "properties": {
+          "relevance": 0.94
+        }
+      },
+      {
+        "id": "ac_top_10",
+        "rel_type": "COVERS",
+        "source_id": "pap_5",
+        "target_id": "top_1",
+        "properties": {
+          "relevance": 0.9
+        }
+      },
+      {
+        "id": "ac_top_11",
+        "rel_type": "COVERS",
+        "source_id": "pap_6",
+        "target_id": "top_6",
+        "properties": {
+          "relevance": 0.93
+        }
+      },
+      {
+        "id": "ac_top_12",
+        "rel_type": "COVERS",
+        "source_id": "pap_6",
+        "target_id": "top_4",
+        "properties": {
+          "relevance": 0.87
+        }
+      },
+      {
+        "id": "ac_top_13",
+        "rel_type": "COVERS",
+        "source_id": "pap_7",
+        "target_id": "top_2",
+        "properties": {
+          "relevance": 0.91
+        }
+      },
+      {
+        "id": "ac_top_14",
+        "rel_type": "COVERS",
+        "source_id": "pap_7",
+        "target_id": "top_3",
+        "properties": {
+          "relevance": 0.8
+        }
+      },
+      {
+        "id": "ac_top_15",
+        "rel_type": "COVERS",
+        "source_id": "pap_8",
+        "target_id": "top_1",
+        "properties": {
+          "relevance": 0.88
+        }
+      },
+      {
+        "id": "ac_top_16",
+        "rel_type": "COVERS",
+        "source_id": "pap_8",
+        "target_id": "top_5",
+        "properties": {
+          "relevance": 0.84
+        }
+      },
+      {
+        "id": "ac_top_17",
+        "rel_type": "COVERS",
+        "source_id": "pap_9",
+        "target_id": "top_6",
+        "properties": {
+          "relevance": 0.9
+        }
+      },
+      {
+        "id": "ac_top_18",
+        "rel_type": "COVERS",
+        "source_id": "pap_9",
+        "target_id": "top_4",
+        "properties": {
+          "relevance": 0.86
+        }
+      },
+      {
+        "id": "ac_top_19",
+        "rel_type": "COVERS",
+        "source_id": "pap_10",
+        "target_id": "top_5",
+        "properties": {
+          "relevance": 0.97
+        }
+      },
+      {
+        "id": "ac_top_20",
+        "rel_type": "COVERS",
+        "source_id": "pap_11",
+        "target_id": "top_3",
+        "properties": {
+          "relevance": 0.92
+        }
+      },
+      {
+        "id": "ac_top_21",
+        "rel_type": "COVERS",
+        "source_id": "pap_11",
+        "target_id": "top_1",
+        "properties": {
+          "relevance": 0.91
+        }
+      },
+      {
+        "id": "ac_top_22",
+        "rel_type": "COVERS",
+        "source_id": "pap_12",
+        "target_id": "top_5",
+        "properties": {
+          "relevance": 0.89
+        }
+      },
+      {
+        "id": "ac_cite_1",
+        "rel_type": "CITES",
+        "source_id": "pap_1",
+        "target_id": "pap_4",
+        "properties": {
+          "section": "Related Work"
+        }
+      },
+      {
+        "id": "ac_cite_2",
+        "rel_type": "CITES",
+        "source_id": "pap_1",
+        "target_id": "pap_5",
+        "properties": {
+          "section": "Introduction"
+        }
+      },
+      {
+        "id": "ac_cite_3",
+        "rel_type": "CITES",
+        "source_id": "pap_1",
+        "target_id": "pap_3",
+        "properties": {
+          "section": "Methods"
+        }
+      },
+      {
+        "id": "ac_cite_4",
+        "rel_type": "CITES",
+        "source_id": "pap_2",
+        "target_id": "pap_4",
+        "properties": {
+          "section": "Motivation"
+        }
+      },
+      {
+        "id": "ac_cite_5",
+        "rel_type": "CITES",
+        "source_id": "pap_2",
+        "target_id": "pap_9",
+        "properties": {
+          "section": "Architecture"
+        }
+      },
+      {
+        "id": "ac_cite_6",
+        "rel_type": "CITES",
+        "source_id": "pap_4",
+        "target_id": "pap_9",
+        "properties": {
+          "section": "Background"
+        }
+      },
+      {
+        "id": "ac_cite_7",
+        "rel_type": "CITES",
+        "source_id": "pap_5",
+        "target_id": "pap_10",
+        "properties": {
+          "section": "Introduction"
+        }
+      },
+      {
+        "id": "ac_cite_8",
+        "rel_type": "CITES",
+        "source_id": "pap_6",
+        "target_id": "pap_1",
+        "properties": {
+          "section": "Evaluation"
+        }
+      },
+      {
+        "id": "ac_cite_9",
+        "rel_type": "CITES",
+        "source_id": "pap_6",
+        "target_id": "pap_2",
+        "properties": {
+          "section": "Methods"
+        }
+      },
+      {
+        "id": "ac_cite_10",
+        "rel_type": "CITES",
+        "source_id": "pap_7",
+        "target_id": "pap_5",
+        "properties": {
+          "section": "Related Work"
+        }
+      },
+      {
+        "id": "ac_cite_11",
+        "rel_type": "CITES",
+        "source_id": "pap_8",
+        "target_id": "pap_1",
+        "properties": {
+          "section": "Baselines"
+        }
+      },
+      {
+        "id": "ac_cite_12",
+        "rel_type": "CITES",
+        "source_id": "pap_8",
+        "target_id": "pap_3",
+        "properties": {
+          "section": "Setup"
+        }
+      },
+      {
+        "id": "ac_cite_13",
+        "rel_type": "CITES",
+        "source_id": "pap_11",
+        "target_id": "pap_3",
+        "properties": {
+          "section": "Methods"
+        }
+      },
+      {
+        "id": "ac_cite_14",
+        "rel_type": "CITES",
+        "source_id": "pap_11",
+        "target_id": "pap_8",
+        "properties": {
+          "section": "Results"
+        }
+      },
+      {
+        "id": "ac_cite_15",
+        "rel_type": "CITES",
+        "source_id": "pap_12",
+        "target_id": "pap_5",
+        "properties": {
+          "section": "Background"
+        }
+      },
+      {
+        "id": "ac_grant_1",
+        "rel_type": "FUNDED_BY",
+        "source_id": "pap_1",
+        "target_id": "gr_1",
+        "properties": {}
+      },
+      {
+        "id": "ac_grant_2",
+        "rel_type": "FUNDED_BY",
+        "source_id": "pap_2",
+        "target_id": "gr_2",
+        "properties": {}
+      },
+      {
+        "id": "ac_grant_3",
+        "rel_type": "FUNDED_BY",
+        "source_id": "pap_3",
+        "target_id": "gr_1",
+        "properties": {}
+      },
+      {
+        "id": "ac_grant_4",
+        "rel_type": "FUNDED_BY",
+        "source_id": "pap_4",
+        "target_id": "gr_2",
+        "properties": {}
+      },
+      {
+        "id": "ac_grant_5",
+        "rel_type": "FUNDED_BY",
+        "source_id": "pap_5",
+        "target_id": "gr_4",
+        "properties": {}
+      },
+      {
+        "id": "ac_grant_6",
+        "rel_type": "FUNDED_BY",
+        "source_id": "pap_6",
+        "target_id": "gr_2",
+        "properties": {}
+      },
+      {
+        "id": "ac_grant_7",
+        "rel_type": "FUNDED_BY",
+        "source_id": "pap_8",
+        "target_id": "gr_3",
+        "properties": {}
+      },
+      {
+        "id": "ac_grant_8",
+        "rel_type": "FUNDED_BY",
+        "source_id": "pap_10",
+        "target_id": "gr_1",
+        "properties": {}
+      },
+      {
+        "id": "ac_grant_9",
+        "rel_type": "FUNDED_BY",
+        "source_id": "pap_11",
+        "target_id": "gr_3",
+        "properties": {}
+      }
+    ]
+  },
+  "EnterpriseOrg": {
+    "schema": {
+      "domain": "EnterpriseOrg",
+      "description": "Enterprise organization graph covering employees, reporting lines, departments, projects, clients, and skills.",
+      "nodes": {
+        "Employee": {
+          "label": "Employee",
+          "properties": {
+            "name": "str",
+            "role": "str",
+            "level": "str",
+            "salary_k": "int",
+            "tenure_years": "int",
+            "remote": "bool"
+          }
+        },
+        "Department": {
+          "label": "Department",
+          "properties": {
+            "name": "str",
+            "budget_m": "float",
+            "cost_center": "str"
+          }
+        },
+        "Project": {
+          "label": "Project",
+          "properties": {
+            "name": "str",
+            "status": "str",
+            "priority": "str",
+            "budget_k": "int"
+          }
+        },
+        "Client": {
+          "label": "Client",
+          "properties": {
+            "name": "str",
+            "industry": "str",
+            "tier": "str",
+            "country": "str"
+          }
+        },
+        "Skill": {
+          "label": "Skill",
+          "properties": {
+            "name": "str",
+            "category": "str"
+          }
+        }
+      },
+      "relationships": [
+        {
+          "rel_type": "ASSIGNED_TO",
+          "source_label": "Employee",
+          "target_label": "Project",
+          "properties": {
+            "allocation_pct": "int"
+          }
+        },
+        {
+          "rel_type": "BELONGS_TO",
+          "source_label": "Employee",
+          "target_label": "Department",
+          "properties": {
+            "since": "int"
+          }
+        },
+        {
+          "rel_type": "REPORTS_TO",
+          "source_label": "Employee",
+          "target_label": "Employee",
+          "properties": {}
+        },
+        {
+          "rel_type": "DELIVERS_FOR",
+          "source_label": "Project",
+          "target_label": "Client",
+          "properties": {
+            "contract_value_k": "int"
+          }
+        },
+        {
+          "rel_type": "CERTIFIED_IN",
+          "source_label": "Employee",
+          "target_label": "Skill",
+          "properties": {
+            "proficiency": "str"
+          }
+        }
+      ]
+    },
+    "nodes": [
+      {
+        "id": "dept_1",
+        "label": "Department",
+        "properties": {
+          "name": "AI Research",
+          "budget_m": 4.8,
+          "cost_center": "CC-101"
+        }
+      },
+      {
+        "id": "dept_2",
+        "label": "Department",
+        "properties": {
+          "name": "Platform Engineering",
+          "budget_m": 6.2,
+          "cost_center": "CC-204"
+        }
+      },
+      {
+        "id": "dept_3",
+        "label": "Department",
+        "properties": {
+          "name": "Data Governance",
+          "budget_m": 2.9,
+          "cost_center": "CC-309"
+        }
+      },
+      {
+        "id": "dept_4",
+        "label": "Department",
+        "properties": {
+          "name": "Solutions Architecture",
+          "budget_m": 3.5,
+          "cost_center": "CC-412"
+        }
+      },
+      {
+        "id": "emp_1",
+        "label": "Employee",
+        "properties": {
+          "name": "Nadia Patel",
+          "role": "VP of Engineering",
+          "level": "L8",
+          "salary_k": 265,
+          "tenure_years": 7,
+          "remote": false
+        }
+      },
+      {
+        "id": "emp_2",
+        "label": "Employee",
+        "properties": {
+          "name": "Owen Mercer",
+          "role": "Principal ML Engineer",
+          "level": "L7",
+          "salary_k": 225,
+          "tenure_years": 5,
+          "remote": true
+        }
+      },
+      {
+        "id": "emp_3",
+        "label": "Employee",
+        "properties": {
+          "name": "Chloe Lin",
+          "role": "Staff Graph Architect",
+          "level": "L6",
+          "salary_k": 195,
+          "tenure_years": 4,
+          "remote": false
+        }
+      },
+      {
+        "id": "emp_4",
+        "label": "Employee",
+        "properties": {
+          "name": "Rafael Silva",
+          "role": "Senior Backend Engineer",
+          "level": "L5",
+          "salary_k": 168,
+          "tenure_years": 3,
+          "remote": true
+        }
+      },
+      {
+        "id": "emp_5",
+        "label": "Employee",
+        "properties": {
+          "name": "Maya Brooks",
+          "role": "ML Research Scientist",
+          "level": "L6",
+          "salary_k": 205,
+          "tenure_years": 4,
+          "remote": true
+        }
+      },
+      {
+        "id": "emp_6",
+        "label": "Employee",
+        "properties": {
+          "name": "Liam OConnor",
+          "role": "Data Platform Lead",
+          "level": "L6",
+          "salary_k": 190,
+          "tenure_years": 6,
+          "remote": false
+        }
+      },
+      {
+        "id": "emp_7",
+        "label": "Employee",
+        "properties": {
+          "name": "Zara Al-Mansoor",
+          "role": "Solutions Consultant",
+          "level": "L5",
+          "salary_k": 158,
+          "tenure_years": 2,
+          "remote": true
+        }
+      },
+      {
+        "id": "emp_8",
+        "label": "Employee",
+        "properties": {
+          "name": "Ethan Wright",
+          "role": "Security Compliance Lead",
+          "level": "L6",
+          "salary_k": 182,
+          "tenure_years": 5,
+          "remote": false
+        }
+      },
+      {
+        "id": "emp_9",
+        "label": "Employee",
+        "properties": {
+          "name": "Sora Watanabe",
+          "role": "Applied AI Engineer",
+          "level": "L4",
+          "salary_k": 145,
+          "tenure_years": 2,
+          "remote": true
+        }
+      },
+      {
+        "id": "emp_10",
+        "label": "Employee",
+        "properties": {
+          "name": "Noah Goldstein",
+          "role": "DevOps Engineer",
+          "level": "L5",
+          "salary_k": 162,
+          "tenure_years": 3,
+          "remote": false
+        }
+      },
+      {
+        "id": "proj_1",
+        "label": "Project",
+        "properties": {
+          "name": "Project Orion",
+          "status": "Active",
+          "priority": "High",
+          "budget_k": 950
+        }
+      },
+      {
+        "id": "proj_2",
+        "label": "Project",
+        "properties": {
+          "name": "Atlas GraphRAG",
+          "status": "Active",
+          "priority": "Critical",
+          "budget_k": 1400
+        }
+      },
+      {
+        "id": "proj_3",
+        "label": "Project",
+        "properties": {
+          "name": "Sentinel Audit",
+          "status": "Completed",
+          "priority": "Medium",
+          "budget_k": 480
+        }
+      },
+      {
+        "id": "proj_4",
+        "label": "Project",
+        "properties": {
+          "name": "Helios Mesh",
+          "status": "Active",
+          "priority": "High",
+          "budget_k": 820
+        }
+      },
+      {
+        "id": "proj_5",
+        "label": "Project",
+        "properties": {
+          "name": "Vega Migration",
+          "status": "Planned",
+          "priority": "Low",
+          "budget_k": 310
+        }
+      },
+      {
+        "id": "cli_1",
+        "label": "Client",
+        "properties": {
+          "name": "Meridian Health",
+          "industry": "Healthcare",
+          "tier": "Enterprise",
+          "country": "USA"
+        }
+      },
+      {
+        "id": "cli_2",
+        "label": "Client",
+        "properties": {
+          "name": "Aether Bank",
+          "industry": "Finance",
+          "tier": "Strategic",
+          "country": "UK"
+        }
+      },
+      {
+        "id": "cli_3",
+        "label": "Client",
+        "properties": {
+          "name": "Nordic Grid",
+          "industry": "Energy",
+          "tier": "Enterprise",
+          "country": "Norway"
+        }
+      },
+      {
+        "id": "cli_4",
+        "label": "Client",
+        "properties": {
+          "name": "Kestrel Logistics",
+          "industry": "Supply Chain",
+          "tier": "Growth",
+          "country": "Germany"
+        }
+      },
+      {
+        "id": "sk_1",
+        "label": "Skill",
+        "properties": {
+          "name": "Neo4j Cypher",
+          "category": "Graph Databases"
+        }
+      },
+      {
+        "id": "sk_2",
+        "label": "Skill",
+        "properties": {
+          "name": "PyTorch",
+          "category": "Machine Learning"
+        }
+      },
+      {
+        "id": "sk_3",
+        "label": "Skill",
+        "properties": {
+          "name": "Kubernetes",
+          "category": "Infrastructure"
+        }
+      },
+      {
+        "id": "sk_4",
+        "label": "Skill",
+        "properties": {
+          "name": "LLM Fine-Tuning",
+          "category": "Machine Learning"
+        }
+      },
+      {
+        "id": "sk_5",
+        "label": "Skill",
+        "properties": {
+          "name": "Zero-Trust Security",
+          "category": "Security"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "ent_dept_1",
+        "rel_type": "BELONGS_TO",
+        "source_id": "emp_1",
+        "target_id": "dept_2",
+        "properties": {
+          "since": 2019
+        }
+      },
+      {
+        "id": "ent_dept_2",
+        "rel_type": "BELONGS_TO",
+        "source_id": "emp_2",
+        "target_id": "dept_1",
+        "properties": {
+          "since": 2021
+        }
+      },
+      {
+        "id": "ent_dept_3",
+        "rel_type": "BELONGS_TO",
+        "source_id": "emp_3",
+        "target_id": "dept_2",
+        "properties": {
+          "since": 2022
+        }
+      },
+      {
+        "id": "ent_dept_4",
+        "rel_type": "BELONGS_TO",
+        "source_id": "emp_4",
+        "target_id": "dept_2",
+        "properties": {
+          "since": 2023
+        }
+      },
+      {
+        "id": "ent_dept_5",
+        "rel_type": "BELONGS_TO",
+        "source_id": "emp_5",
+        "target_id": "dept_1",
+        "properties": {
+          "since": 2022
+        }
+      },
+      {
+        "id": "ent_dept_6",
+        "rel_type": "BELONGS_TO",
+        "source_id": "emp_6",
+        "target_id": "dept_3",
+        "properties": {
+          "since": 2020
+        }
+      },
+      {
+        "id": "ent_dept_7",
+        "rel_type": "BELONGS_TO",
+        "source_id": "emp_7",
+        "target_id": "dept_4",
+        "properties": {
+          "since": 2024
+        }
+      },
+      {
+        "id": "ent_dept_8",
+        "rel_type": "BELONGS_TO",
+        "source_id": "emp_8",
+        "target_id": "dept_3",
+        "properties": {
+          "since": 2021
+        }
+      },
+      {
+        "id": "ent_dept_9",
+        "rel_type": "BELONGS_TO",
+        "source_id": "emp_9",
+        "target_id": "dept_1",
+        "properties": {
+          "since": 2024
+        }
+      },
+      {
+        "id": "ent_dept_10",
+        "rel_type": "BELONGS_TO",
+        "source_id": "emp_10",
+        "target_id": "dept_2",
+        "properties": {
+          "since": 2023
+        }
+      },
+      {
+        "id": "ent_rep_1",
+        "rel_type": "REPORTS_TO",
+        "source_id": "emp_2",
+        "target_id": "emp_1",
+        "properties": {}
+      },
+      {
+        "id": "ent_rep_2",
+        "rel_type": "REPORTS_TO",
+        "source_id": "emp_3",
+        "target_id": "emp_1",
+        "properties": {}
+      },
+      {
+        "id": "ent_rep_3",
+        "rel_type": "REPORTS_TO",
+        "source_id": "emp_6",
+        "target_id": "emp_1",
+        "properties": {}
+      },
+      {
+        "id": "ent_rep_4",
+        "rel_type": "REPORTS_TO",
+        "source_id": "emp_7",
+        "target_id": "emp_1",
+        "properties": {}
+      },
+      {
+        "id": "ent_rep_5",
+        "rel_type": "REPORTS_TO",
+        "source_id": "emp_4",
+        "target_id": "emp_3",
+        "properties": {}
+      },
+      {
+        "id": "ent_rep_6",
+        "rel_type": "REPORTS_TO",
+        "source_id": "emp_10",
+        "target_id": "emp_3",
+        "properties": {}
+      },
+      {
+        "id": "ent_rep_7",
+        "rel_type": "REPORTS_TO",
+        "source_id": "emp_5",
+        "target_id": "emp_2",
+        "properties": {}
+      },
+      {
+        "id": "ent_rep_8",
+        "rel_type": "REPORTS_TO",
+        "source_id": "emp_9",
+        "target_id": "emp_2",
+        "properties": {}
+      },
+      {
+        "id": "ent_rep_9",
+        "rel_type": "REPORTS_TO",
+        "source_id": "emp_8",
+        "target_id": "emp_6",
+        "properties": {}
+      },
+      {
+        "id": "ent_asg_1",
+        "rel_type": "ASSIGNED_TO",
+        "source_id": "emp_2",
+        "target_id": "proj_2",
+        "properties": {
+          "allocation_pct": 80
+        }
+      },
+      {
+        "id": "ent_asg_2",
+        "rel_type": "ASSIGNED_TO",
+        "source_id": "emp_5",
+        "target_id": "proj_2",
+        "properties": {
+          "allocation_pct": 90
+        }
+      },
+      {
+        "id": "ent_asg_3",
+        "rel_type": "ASSIGNED_TO",
+        "source_id": "emp_9",
+        "target_id": "proj_2",
+        "properties": {
+          "allocation_pct": 70
+        }
+      },
+      {
+        "id": "ent_asg_4",
+        "rel_type": "ASSIGNED_TO",
+        "source_id": "emp_3",
+        "target_id": "proj_1",
+        "properties": {
+          "allocation_pct": 75
+        }
+      },
+      {
+        "id": "ent_asg_5",
+        "rel_type": "ASSIGNED_TO",
+        "source_id": "emp_4",
+        "target_id": "proj_1",
+        "properties": {
+          "allocation_pct": 100
+        }
+      },
+      {
+        "id": "ent_asg_6",
+        "rel_type": "ASSIGNED_TO",
+        "source_id": "emp_10",
+        "target_id": "proj_1",
+        "properties": {
+          "allocation_pct": 60
+        }
+      },
+      {
+        "id": "ent_asg_7",
+        "rel_type": "ASSIGNED_TO",
+        "source_id": "emp_6",
+        "target_id": "proj_3",
+        "properties": {
+          "allocation_pct": 50
+        }
+      },
+      {
+        "id": "ent_asg_8",
+        "rel_type": "ASSIGNED_TO",
+        "source_id": "emp_8",
+        "target_id": "proj_3",
+        "properties": {
+          "allocation_pct": 85
+        }
+      },
+      {
+        "id": "ent_asg_9",
+        "rel_type": "ASSIGNED_TO",
+        "source_id": "emp_3",
+        "target_id": "proj_4",
+        "properties": {
+          "allocation_pct": 25
+        }
+      },
+      {
+        "id": "ent_asg_10",
+        "rel_type": "ASSIGNED_TO",
+        "source_id": "emp_7",
+        "target_id": "proj_4",
+        "properties": {
+          "allocation_pct": 90
+        }
+      },
+      {
+        "id": "ent_asg_11",
+        "rel_type": "ASSIGNED_TO",
+        "source_id": "emp_10",
+        "target_id": "proj_5",
+        "properties": {
+          "allocation_pct": 40
+        }
+      },
+      {
+        "id": "ent_del_1",
+        "rel_type": "DELIVERS_FOR",
+        "source_id": "proj_1",
+        "target_id": "cli_2",
+        "properties": {
+          "contract_value_k": 1250
+        }
+      },
+      {
+        "id": "ent_del_2",
+        "rel_type": "DELIVERS_FOR",
+        "source_id": "proj_2",
+        "target_id": "cli_1",
+        "properties": {
+          "contract_value_k": 1900
+        }
+      },
+      {
+        "id": "ent_del_3",
+        "rel_type": "DELIVERS_FOR",
+        "source_id": "proj_3",
+        "target_id": "cli_2",
+        "properties": {
+          "contract_value_k": 620
+        }
+      },
+      {
+        "id": "ent_del_4",
+        "rel_type": "DELIVERS_FOR",
+        "source_id": "proj_4",
+        "target_id": "cli_3",
+        "properties": {
+          "contract_value_k": 1050
+        }
+      },
+      {
+        "id": "ent_del_5",
+        "rel_type": "DELIVERS_FOR",
+        "source_id": "proj_5",
+        "target_id": "cli_4",
+        "properties": {
+          "contract_value_k": 410
+        }
+      },
+      {
+        "id": "ent_cert_1",
+        "rel_type": "CERTIFIED_IN",
+        "source_id": "emp_2",
+        "target_id": "sk_2",
+        "properties": {
+          "proficiency": "Expert"
+        }
+      },
+      {
+        "id": "ent_cert_2",
+        "rel_type": "CERTIFIED_IN",
+        "source_id": "emp_2",
+        "target_id": "sk_4",
+        "properties": {
+          "proficiency": "Expert"
+        }
+      },
+      {
+        "id": "ent_cert_3",
+        "rel_type": "CERTIFIED_IN",
+        "source_id": "emp_3",
+        "target_id": "sk_1",
+        "properties": {
+          "proficiency": "Expert"
+        }
+      },
+      {
+        "id": "ent_cert_4",
+        "rel_type": "CERTIFIED_IN",
+        "source_id": "emp_4",
+        "target_id": "sk_1",
+        "properties": {
+          "proficiency": "Intermediate"
+        }
+      },
+      {
+        "id": "ent_cert_5",
+        "rel_type": "CERTIFIED_IN",
+        "source_id": "emp_5",
+        "target_id": "sk_2",
+        "properties": {
+          "proficiency": "Expert"
+        }
+      },
+      {
+        "id": "ent_cert_6",
+        "rel_type": "CERTIFIED_IN",
+        "source_id": "emp_5",
+        "target_id": "sk_4",
+        "properties": {
+          "proficiency": "Advanced"
+        }
+      },
+      {
+        "id": "ent_cert_7",
+        "rel_type": "CERTIFIED_IN",
+        "source_id": "emp_6",
+        "target_id": "sk_1",
+        "properties": {
+          "proficiency": "Advanced"
+        }
+      },
+      {
+        "id": "ent_cert_8",
+        "rel_type": "CERTIFIED_IN",
+        "source_id": "emp_7",
+        "target_id": "sk_1",
+        "properties": {
+          "proficiency": "Intermediate"
+        }
+      },
+      {
+        "id": "ent_cert_9",
+        "rel_type": "CERTIFIED_IN",
+        "source_id": "emp_8",
+        "target_id": "sk_5",
+        "properties": {
+          "proficiency": "Expert"
+        }
+      },
+      {
+        "id": "ent_cert_10",
+        "rel_type": "CERTIFIED_IN",
+        "source_id": "emp_9",
+        "target_id": "sk_4",
+        "properties": {
+          "proficiency": "Advanced"
+        }
+      },
+      {
+        "id": "ent_cert_11",
+        "rel_type": "CERTIFIED_IN",
+        "source_id": "emp_10",
+        "target_id": "sk_3",
+        "properties": {
+          "proficiency": "Expert"
+        }
+      }
+    ]
+  },
+  "BiomedicalKG": {
+    "schema": {
+      "domain": "BiomedicalKG",
+      "description": "Translational biomedical knowledge graph linking compounds, target genes, diseases, pathways, and clinical trials.",
+      "nodes": {
+        "Compound": {
+          "label": "Compound",
+          "properties": {
+            "name": "str",
+            "drugbank_id": "str",
+            "molecular_weight": "float",
+            "approval_status": "str",
+            "modality": "str"
+          }
+        },
+        "Gene": {
+          "label": "Gene",
+          "properties": {
+            "symbol": "str",
+            "chromosome": "str",
+            "essential": "bool"
+          }
+        },
+        "Disease": {
+          "label": "Disease",
+          "properties": {
+            "name": "str",
+            "category": "str",
+            "prevalence_per_100k": "float"
+          }
+        },
+        "Pathway": {
+          "label": "Pathway",
+          "properties": {
+            "name": "str",
+            "reactome_id": "str",
+            "subsystem": "str"
+          }
+        },
+        "ClinicalTrial": {
+          "label": "ClinicalTrial",
+          "properties": {
+            "nct_id": "str",
+            "phase": "str",
+            "status": "str",
+            "enrollment": "int"
+          }
+        }
+      },
+      "relationships": [
+        {
+          "rel_type": "TARGETS_GENE",
+          "source_label": "Compound",
+          "target_label": "Gene",
+          "properties": {
+            "mechanism": "str",
+            "affinity_nm": "float"
+          }
+        },
+        {
+          "rel_type": "INDICATED_FOR",
+          "source_label": "Compound",
+          "target_label": "Disease",
+          "properties": {
+            "line_of_therapy": "str"
+          }
+        },
+        {
+          "rel_type": "ASSOCIATED_WITH_DISEASE",
+          "source_label": "Gene",
+          "target_label": "Disease",
+          "properties": {
+            "evidence_score": "float"
+          }
+        },
+        {
+          "rel_type": "PARTICIPATES_IN",
+          "source_label": "Gene",
+          "target_label": "Pathway",
+          "properties": {
+            "role": "str"
+          }
+        },
+        {
+          "rel_type": "EVALUATES",
+          "source_label": "ClinicalTrial",
+          "target_label": "Compound",
+          "properties": {
+            "arm": "str"
+          }
+        }
+      ]
+    },
+    "nodes": [
+      {
+        "id": "cmp_1",
+        "label": "Compound",
+        "properties": {
+          "name": "Imatinib",
+          "drugbank_id": "DB00619",
+          "molecular_weight": 493.6,
+          "approval_status": "Approved",
+          "modality": "Small Molecule"
+        }
+      },
+      {
+        "id": "cmp_2",
+        "label": "Compound",
+        "properties": {
+          "name": "Osimertinib",
+          "drugbank_id": "DB09330",
+          "molecular_weight": 499.6,
+          "approval_status": "Approved",
+          "modality": "Small Molecule"
+        }
+      },
+      {
+        "id": "cmp_3",
+        "label": "Compound",
+        "properties": {
+          "name": "Venetoclax",
+          "drugbank_id": "DB11581",
+          "molecular_weight": 868.4,
+          "approval_status": "Approved",
+          "modality": "Small Molecule"
+        }
+      },
+      {
+        "id": "cmp_4",
+        "label": "Compound",
+        "properties": {
+          "name": "Trastuzumab",
+          "drugbank_id": "DB00072",
+          "molecular_weight": 145531.5,
+          "approval_status": "Approved",
+          "modality": "Biologic"
+        }
+      },
+      {
+        "id": "cmp_5",
+        "label": "Compound",
+        "properties": {
+          "name": "Sotorasib",
+          "drugbank_id": "DB15569",
+          "molecular_weight": 560.6,
+          "approval_status": "Approved",
+          "modality": "Small Molecule"
+        }
+      },
+      {
+        "id": "cmp_6",
+        "label": "Compound",
+        "properties": {
+          "name": "Metformin",
+          "drugbank_id": "DB00331",
+          "molecular_weight": 129.2,
+          "approval_status": "Approved",
+          "modality": "Small Molecule"
+        }
+      },
+      {
+        "id": "cmp_7",
+        "label": "Compound",
+        "properties": {
+          "name": "Olaparib",
+          "drugbank_id": "DB09074",
+          "molecular_weight": 434.5,
+          "approval_status": "Approved",
+          "modality": "Small Molecule"
+        }
+      },
+      {
+        "id": "cmp_8",
+        "label": "Compound",
+        "properties": {
+          "name": "Nirmatrelvir",
+          "drugbank_id": "DB16691",
+          "molecular_weight": 499.5,
+          "approval_status": "Approved",
+          "modality": "Small Molecule"
+        }
+      },
+      {
+        "id": "cmp_9",
+        "label": "Compound",
+        "properties": {
+          "name": "Selpercatinib",
+          "drugbank_id": "DB15685",
+          "molecular_weight": 525.6,
+          "approval_status": "Phase 3",
+          "modality": "Small Molecule"
+        }
+      },
+      {
+        "id": "gen_1",
+        "label": "Gene",
+        "properties": {
+          "symbol": "EGFR",
+          "chromosome": "7p11.2",
+          "essential": true
+        }
+      },
+      {
+        "id": "gen_2",
+        "label": "Gene",
+        "properties": {
+          "symbol": "ABL1",
+          "chromosome": "9q34.12",
+          "essential": true
+        }
+      },
+      {
+        "id": "gen_3",
+        "label": "Gene",
+        "properties": {
+          "symbol": "BCL2",
+          "chromosome": "18q21.33",
+          "essential": false
+        }
+      },
+      {
+        "id": "gen_4",
+        "label": "Gene",
+        "properties": {
+          "symbol": "ERBB2",
+          "chromosome": "17q12",
+          "essential": true
+        }
+      },
+      {
+        "id": "gen_5",
+        "label": "Gene",
+        "properties": {
+          "symbol": "KRAS",
+          "chromosome": "12p12.1",
+          "essential": true
+        }
+      },
+      {
+        "id": "gen_6",
+        "label": "Gene",
+        "properties": {
+          "symbol": "BRCA1",
+          "chromosome": "17q21.31",
+          "essential": true
+        }
+      },
+      {
+        "id": "gen_7",
+        "label": "Gene",
+        "properties": {
+          "symbol": "PARP1",
+          "chromosome": "1q42.12",
+          "essential": false
+        }
+      },
+      {
+        "id": "gen_8",
+        "label": "Gene",
+        "properties": {
+          "symbol": "RET",
+          "chromosome": "10q11.21",
+          "essential": false
+        }
+      },
+      {
+        "id": "gen_9",
+        "label": "Gene",
+        "properties": {
+          "symbol": "PRKAA1",
+          "chromosome": "5p13.1",
+          "essential": false
+        }
+      },
+      {
+        "id": "dis_1",
+        "label": "Disease",
+        "properties": {
+          "name": "Non-Small Cell Lung Cancer",
+          "category": "Oncology",
+          "prevalence_per_100k": 42.5
+        }
+      },
+      {
+        "id": "dis_2",
+        "label": "Disease",
+        "properties": {
+          "name": "Chronic Myeloid Leukemia",
+          "category": "Oncology",
+          "prevalence_per_100k": 1.8
+        }
+      },
+      {
+        "id": "dis_3",
+        "label": "Disease",
+        "properties": {
+          "name": "Breast Cancer",
+          "category": "Oncology",
+          "prevalence_per_100k": 128.0
+        }
+      },
+      {
+        "id": "dis_4",
+        "label": "Disease",
+        "properties": {
+          "name": "Chronic Lymphocytic Leukemia",
+          "category": "Oncology",
+          "prevalence_per_100k": 4.9
+        }
+      },
+      {
+        "id": "dis_5",
+        "label": "Disease",
+        "properties": {
+          "name": "Type 2 Diabetes",
+          "category": "Metabolic",
+          "prevalence_per_100k": 6200.0
+        }
+      },
+      {
+        "id": "dis_6",
+        "label": "Disease",
+        "properties": {
+          "name": "Ovarian Cancer",
+          "category": "Oncology",
+          "prevalence_per_100k": 11.2
+        }
+      },
+      {
+        "id": "pw_1",
+        "label": "Pathway",
+        "properties": {
+          "name": "MAPK Signaling",
+          "reactome_id": "R-HSA-5683057",
+          "subsystem": "Signal Transduction"
+        }
+      },
+      {
+        "id": "pw_2",
+        "label": "Pathway",
+        "properties": {
+          "name": "Intrinsic Apoptosis",
+          "reactome_id": "R-HSA-109606",
+          "subsystem": "Programmed Cell Death"
+        }
+      },
+      {
+        "id": "pw_3",
+        "label": "Pathway",
+        "properties": {
+          "name": "DNA Double-Strand Break Repair",
+          "reactome_id": "R-HSA-5693532",
+          "subsystem": "DNA Repair"
+        }
+      },
+      {
+        "id": "pw_4",
+        "label": "Pathway",
+        "properties": {
+          "name": "AMPK Energy Sensing",
+          "reactome_id": "R-HSA-163685",
+          "subsystem": "Metabolism"
+        }
+      },
+      {
+        "id": "pw_5",
+        "label": "Pathway",
+        "properties": {
+          "name": "ERBB2 Receptor Signaling",
+          "reactome_id": "R-HSA-1227986",
+          "subsystem": "Signal Transduction"
+        }
+      },
+      {
+        "id": "tr_1",
+        "label": "ClinicalTrial",
+        "properties": {
+          "nct_id": "NCT02296125",
+          "phase": "Phase 3",
+          "status": "Completed",
+          "enrollment": 556
+        }
+      },
+      {
+        "id": "tr_2",
+        "label": "ClinicalTrial",
+        "properties": {
+          "nct_id": "NCT03600883",
+          "phase": "Phase 2",
+          "status": "Active",
+          "enrollment": 126
+        }
+      },
+      {
+        "id": "tr_3",
+        "label": "ClinicalTrial",
+        "properties": {
+          "nct_id": "NCT02000622",
+          "phase": "Phase 3",
+          "status": "Completed",
+          "enrollment": 302
+        }
+      },
+      {
+        "id": "tr_4",
+        "label": "ClinicalTrial",
+        "properties": {
+          "nct_id": "NCT03157128",
+          "phase": "Phase 3",
+          "status": "Recruiting",
+          "enrollment": 420
+        }
+      },
+      {
+        "id": "tr_5",
+        "label": "ClinicalTrial",
+        "properties": {
+          "nct_id": "NCT04194944",
+          "phase": "Phase 2",
+          "status": "Active",
+          "enrollment": 180
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "bio_tgt_1",
+        "rel_type": "TARGETS_GENE",
+        "source_id": "cmp_1",
+        "target_id": "gen_2",
+        "properties": {
+          "mechanism": "Inhibitor",
+          "affinity_nm": 11.0
+        }
+      },
+      {
+        "id": "bio_tgt_2",
+        "rel_type": "TARGETS_GENE",
+        "source_id": "cmp_2",
+        "target_id": "gen_1",
+        "properties": {
+          "mechanism": "Inhibitor",
+          "affinity_nm": 4.2
+        }
+      },
+      {
+        "id": "bio_tgt_3",
+        "rel_type": "TARGETS_GENE",
+        "source_id": "cmp_3",
+        "target_id": "gen_3",
+        "properties": {
+          "mechanism": "Inhibitor",
+          "affinity_nm": 0.8
+        }
+      },
+      {
+        "id": "bio_tgt_4",
+        "rel_type": "TARGETS_GENE",
+        "source_id": "cmp_4",
+        "target_id": "gen_4",
+        "properties": {
+          "mechanism": "Antagonist",
+          "affinity_nm": 1.5
+        }
+      },
+      {
+        "id": "bio_tgt_5",
+        "rel_type": "TARGETS_GENE",
+        "source_id": "cmp_5",
+        "target_id": "gen_5",
+        "properties": {
+          "mechanism": "Covalent Inhibitor",
+          "affinity_nm": 6.4
+        }
+      },
+      {
+        "id": "bio_tgt_6",
+        "rel_type": "TARGETS_GENE",
+        "source_id": "cmp_6",
+        "target_id": "gen_9",
+        "properties": {
+          "mechanism": "Activator",
+          "affinity_nm": 240.0
+        }
+      },
+      {
+        "id": "bio_tgt_7",
+        "rel_type": "TARGETS_GENE",
+        "source_id": "cmp_7",
+        "target_id": "gen_7",
+        "properties": {
+          "mechanism": "Inhibitor",
+          "affinity_nm": 5.0
+        }
+      },
+      {
+        "id": "bio_tgt_8",
+        "rel_type": "TARGETS_GENE",
+        "source_id": "cmp_9",
+        "target_id": "gen_8",
+        "properties": {
+          "mechanism": "Inhibitor",
+          "affinity_nm": 2.1
+        }
+      },
+      {
+        "id": "bio_ind_1",
+        "rel_type": "INDICATED_FOR",
+        "source_id": "cmp_1",
+        "target_id": "dis_2",
+        "properties": {
+          "line_of_therapy": "First-Line"
+        }
+      },
+      {
+        "id": "bio_ind_2",
+        "rel_type": "INDICATED_FOR",
+        "source_id": "cmp_2",
+        "target_id": "dis_1",
+        "properties": {
+          "line_of_therapy": "First-Line"
+        }
+      },
+      {
+        "id": "bio_ind_3",
+        "rel_type": "INDICATED_FOR",
+        "source_id": "cmp_3",
+        "target_id": "dis_4",
+        "properties": {
+          "line_of_therapy": "Second-Line"
+        }
+      },
+      {
+        "id": "bio_ind_4",
+        "rel_type": "INDICATED_FOR",
+        "source_id": "cmp_4",
+        "target_id": "dis_3",
+        "properties": {
+          "line_of_therapy": "First-Line"
+        }
+      },
+      {
+        "id": "bio_ind_5",
+        "rel_type": "INDICATED_FOR",
+        "source_id": "cmp_5",
+        "target_id": "dis_1",
+        "properties": {
+          "line_of_therapy": "Second-Line"
+        }
+      },
+      {
+        "id": "bio_ind_6",
+        "rel_type": "INDICATED_FOR",
+        "source_id": "cmp_6",
+        "target_id": "dis_5",
+        "properties": {
+          "line_of_therapy": "First-Line"
+        }
+      },
+      {
+        "id": "bio_ind_7",
+        "rel_type": "INDICATED_FOR",
+        "source_id": "cmp_7",
+        "target_id": "dis_6",
+        "properties": {
+          "line_of_therapy": "Maintenance"
+        }
+      },
+      {
+        "id": "bio_ind_8",
+        "rel_type": "INDICATED_FOR",
+        "source_id": "cmp_7",
+        "target_id": "dis_3",
+        "properties": {
+          "line_of_therapy": "Adjuvant"
+        }
+      },
+      {
+        "id": "bio_ind_9",
+        "rel_type": "INDICATED_FOR",
+        "source_id": "cmp_9",
+        "target_id": "dis_1",
+        "properties": {
+          "line_of_therapy": "Second-Line"
+        }
+      },
+      {
+        "id": "bio_gd_1",
+        "rel_type": "ASSOCIATED_WITH_DISEASE",
+        "source_id": "gen_1",
+        "target_id": "dis_1",
+        "properties": {
+          "evidence_score": 0.98
+        }
+      },
+      {
+        "id": "bio_gd_2",
+        "rel_type": "ASSOCIATED_WITH_DISEASE",
+        "source_id": "gen_2",
+        "target_id": "dis_2",
+        "properties": {
+          "evidence_score": 0.99
+        }
+      },
+      {
+        "id": "bio_gd_3",
+        "rel_type": "ASSOCIATED_WITH_DISEASE",
+        "source_id": "gen_3",
+        "target_id": "dis_4",
+        "properties": {
+          "evidence_score": 0.94
+        }
+      },
+      {
+        "id": "bio_gd_4",
+        "rel_type": "ASSOCIATED_WITH_DISEASE",
+        "source_id": "gen_4",
+        "target_id": "dis_3",
+        "properties": {
+          "evidence_score": 0.97
+        }
+      },
+      {
+        "id": "bio_gd_5",
+        "rel_type": "ASSOCIATED_WITH_DISEASE",
+        "source_id": "gen_5",
+        "target_id": "dis_1",
+        "properties": {
+          "evidence_score": 0.92
+        }
+      },
+      {
+        "id": "bio_gd_6",
+        "rel_type": "ASSOCIATED_WITH_DISEASE",
+        "source_id": "gen_6",
+        "target_id": "dis_3",
+        "properties": {
+          "evidence_score": 0.96
+        }
+      },
+      {
+        "id": "bio_gd_7",
+        "rel_type": "ASSOCIATED_WITH_DISEASE",
+        "source_id": "gen_6",
+        "target_id": "dis_6",
+        "properties": {
+          "evidence_score": 0.95
+        }
+      },
+      {
+        "id": "bio_gd_8",
+        "rel_type": "ASSOCIATED_WITH_DISEASE",
+        "source_id": "gen_7",
+        "target_id": "dis_6",
+        "properties": {
+          "evidence_score": 0.88
+        }
+      },
+      {
+        "id": "bio_gd_9",
+        "rel_type": "ASSOCIATED_WITH_DISEASE",
+        "source_id": "gen_8",
+        "target_id": "dis_1",
+        "properties": {
+          "evidence_score": 0.85
+        }
+      },
+      {
+        "id": "bio_gd_10",
+        "rel_type": "ASSOCIATED_WITH_DISEASE",
+        "source_id": "gen_9",
+        "target_id": "dis_5",
+        "properties": {
+          "evidence_score": 0.81
+        }
+      },
+      {
+        "id": "bio_pw_1",
+        "rel_type": "PARTICIPATES_IN",
+        "source_id": "gen_1",
+        "target_id": "pw_1",
+        "properties": {
+          "role": "Upstream Receptor"
+        }
+      },
+      {
+        "id": "bio_pw_2",
+        "rel_type": "PARTICIPATES_IN",
+        "source_id": "gen_5",
+        "target_id": "pw_1",
+        "properties": {
+          "role": "GTPase Switch"
+        }
+      },
+      {
+        "id": "bio_pw_3",
+        "rel_type": "PARTICIPATES_IN",
+        "source_id": "gen_8",
+        "target_id": "pw_1",
+        "properties": {
+          "role": "Receptor Tyrosine Kinase"
+        }
+      },
+      {
+        "id": "bio_pw_4",
+        "rel_type": "PARTICIPATES_IN",
+        "source_id": "gen_3",
+        "target_id": "pw_2",
+        "properties": {
+          "role": "Anti-Apoptotic Regulator"
+        }
+      },
+      {
+        "id": "bio_pw_5",
+        "rel_type": "PARTICIPATES_IN",
+        "source_id": "gen_6",
+        "target_id": "pw_3",
+        "properties": {
+          "role": "Homologous Recombination"
+        }
+      },
+      {
+        "id": "bio_pw_6",
+        "rel_type": "PARTICIPATES_IN",
+        "source_id": "gen_7",
+        "target_id": "pw_3",
+        "properties": {
+          "role": "Base Excision Sensor"
+        }
+      },
+      {
+        "id": "bio_pw_7",
+        "rel_type": "PARTICIPATES_IN",
+        "source_id": "gen_9",
+        "target_id": "pw_4",
+        "properties": {
+          "role": "Catalytic Subunit"
+        }
+      },
+      {
+        "id": "bio_pw_8",
+        "rel_type": "PARTICIPATES_IN",
+        "source_id": "gen_4",
+        "target_id": "pw_5",
+        "properties": {
+          "role": "Core Receptor"
+        }
+      },
+      {
+        "id": "bio_pw_9",
+        "rel_type": "PARTICIPATES_IN",
+        "source_id": "gen_1",
+        "target_id": "pw_5",
+        "properties": {
+          "role": "Heterodimer Partner"
+        }
+      },
+      {
+        "id": "bio_tr_1",
+        "rel_type": "EVALUATES",
+        "source_id": "tr_1",
+        "target_id": "cmp_2",
+        "properties": {
+          "arm": "Experimental"
+        }
+      },
+      {
+        "id": "bio_tr_2",
+        "rel_type": "EVALUATES",
+        "source_id": "tr_2",
+        "target_id": "cmp_5",
+        "properties": {
+          "arm": "Monotherapy"
+        }
+      },
+      {
+        "id": "bio_tr_3",
+        "rel_type": "EVALUATES",
+        "source_id": "tr_3",
+        "target_id": "cmp_7",
+        "properties": {
+          "arm": "Maintenance"
+        }
+      },
+      {
+        "id": "bio_tr_4",
+        "rel_type": "EVALUATES",
+        "source_id": "tr_4",
+        "target_id": "cmp_9",
+        "properties": {
+          "arm": "Targeted"
+        }
+      },
+      {
+        "id": "bio_tr_5",
+        "rel_type": "EVALUATES",
+        "source_id": "tr_5",
+        "target_id": "cmp_3",
+        "properties": {
+          "arm": "Combination"
+        }
+      }
+    ]
+  }
+}

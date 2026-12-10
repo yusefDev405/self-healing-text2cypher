@@ -1,0 +1,53 @@
+experiment_name: qlora_qwen25_3b_text2cypher
+seed: 42
+
+model:
+  model_name_or_path: Qwen/Qwen2.5-3B-Instruct
+  torch_dtype: bfloat16
+  trust_remote_code: false
+
+quantization:
+  load_in_4bit: true
+  bnb_4bit_quant_type: nf4
+  bnb_4bit_compute_dtype: bfloat16
+  bnb_4bit_use_double_quant: true
+
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  bias: none
+  task_type: CAUSAL_LM
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+training:
+  output_dir: checkpoints/qwen25_3b_qlora
+  num_train_epochs: 3
+  per_device_train_batch_size: 2
+  gradient_accumulation_steps: 8
+  learning_rate: 0.0002
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.06
+  max_seq_length: 1024
+  gradient_checkpointing: true
+  optim: paged_adamw_8bit
+  logging_steps: 5
+  save_strategy: epoch
+  fp16: false
+  bf16: true
+
+data:
+  train_path: data/train.jsonl
+  test_path: data/test.jsonl
+
+healing:
+  max_repair_turns: 3
+  temperature: 0.0
+  max_new_tokens: 256

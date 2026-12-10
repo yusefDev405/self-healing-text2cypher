@@ -1,0 +1,17 @@
+system,turn,total,ex_rate,vsr_rate,shr_rate,err_rate,mean_latency_ms
+ZeroShot Baseline (t=0),0,75,0.0533,1.0,0.4933,0.0,1.149
+ZeroShot Baseline (t=0),1,75,0.0533,1.0,0.4933,0.0,1.149
+ZeroShot Baseline (t=0),2,75,0.0533,1.0,0.4933,0.0,1.149
+ZeroShot Baseline (t=0),3,75,0.0533,1.0,0.4933,0.0,1.149
+ZeroShot + Self-Healing (t=1..3),0,75,0.0533,1.0,0.4933,0.0,1.134
+ZeroShot + Self-Healing (t=1..3),1,75,0.08,1.0,0.1467,0.0,1.487
+ZeroShot + Self-Healing (t=1..3),2,75,0.08,1.0,0.0667,0.0,1.553
+ZeroShot + Self-Healing (t=1..3),3,75,0.08,1.0,0.0667,0.0,1.553
+PyTorch Seq2Seq Fine-Tuned (t=0),0,75,0.3733,0.96,0.1867,0.1067,177.429
+PyTorch Seq2Seq Fine-Tuned (t=0),1,75,0.3733,0.96,0.1867,0.1067,177.429
+PyTorch Seq2Seq Fine-Tuned (t=0),2,75,0.3733,0.96,0.1867,0.1067,177.429
+PyTorch Seq2Seq Fine-Tuned (t=0),3,75,0.3733,0.96,0.1867,0.1067,177.429
+PyTorch Seq2Seq + Self-Healing (t=1..3),0,75,0.3733,0.96,0.1867,0.1067,177.333
+PyTorch Seq2Seq + Self-Healing (t=1..3),1,75,0.4133,0.96,0.0667,0.1067,177.607
+PyTorch Seq2Seq + Self-Healing (t=1..3),2,75,0.44,0.96,0.0533,0.0933,177.664
+PyTorch Seq2Seq + Self-Healing (t=1..3),3,75,0.44,0.96,0.0533,0.0933,177.669

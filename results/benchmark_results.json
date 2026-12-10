@@ -1,0 +1,291 @@
+{
+  "experiment_name": "local_pytorch_seq2seq_benchmark",
+  "seed": 42,
+  "test_count": 75,
+  "max_repair_turns": 3,
+  "summaries": [
+    {
+      "system": "ZeroShot Baseline (t=0)",
+      "total_queries": 75,
+      "ex_t0": 0.0533,
+      "ex_final": 0.0533,
+      "vsr_t0": 1.0,
+      "vsr_final": 1.0,
+      "shr_t0": 0.4933,
+      "shr_final": 0.4933,
+      "err_t0": 0.0,
+      "err_final": 0.0,
+      "mean_repair_turns": 0.0,
+      "mean_latency_ms": 1.149,
+      "mean_prompt_tokens": 98.53,
+      "mean_completion_tokens": 5.72,
+      "estimated_cost_usd_per_1k": 0.0,
+      "per_domain_ex_final": {
+        "AcademicCitations": 0.04,
+        "BiomedicalKG": 0.0,
+        "EnterpriseOrg": 0.12
+      },
+      "initial_error_counts": {
+        "SemanticMismatch": 34,
+        "SchemaHallucinationError": 37,
+        "CorrectAtT0": 4
+      },
+      "recovered_error_counts": {}
+    },
+    {
+      "system": "ZeroShot + Self-Healing (t=1..3)",
+      "total_queries": 75,
+      "ex_t0": 0.0533,
+      "ex_final": 0.08,
+      "vsr_t0": 1.0,
+      "vsr_final": 1.0,
+      "shr_t0": 0.4933,
+      "shr_final": 0.0667,
+      "err_t0": 0.0,
+      "err_final": 0.0,
+      "mean_repair_turns": 0.52,
+      "mean_latency_ms": 1.553,
+      "mean_prompt_tokens": 98.53,
+      "mean_completion_tokens": 5.72,
+      "estimated_cost_usd_per_1k": 0.0,
+      "per_domain_ex_final": {
+        "AcademicCitations": 0.08,
+        "BiomedicalKG": 0.04,
+        "EnterpriseOrg": 0.12
+      },
+      "initial_error_counts": {
+        "SemanticMismatch": 34,
+        "SchemaHallucinationError": 37,
+        "CorrectAtT0": 4
+      },
+      "recovered_error_counts": {
+        "SchemaHallucinationError": 2
+      }
+    },
+    {
+      "system": "PyTorch Seq2Seq Fine-Tuned (t=0)",
+      "total_queries": 75,
+      "ex_t0": 0.3733,
+      "ex_final": 0.3733,
+      "vsr_t0": 0.96,
+      "vsr_final": 0.96,
+      "shr_t0": 0.1867,
+      "shr_final": 0.1867,
+      "err_t0": 0.1067,
+      "err_final": 0.1067,
+      "mean_repair_turns": 0.0,
+      "mean_latency_ms": 177.429,
+      "mean_prompt_tokens": 106.25,
+      "mean_completion_tokens": 36.44,
+      "estimated_cost_usd_per_1k": 0.0,
+      "per_domain_ex_final": {
+        "AcademicCitations": 0.44,
+        "BiomedicalKG": 0.24,
+        "EnterpriseOrg": 0.44
+      },
+      "initial_error_counts": {
+        "SemanticMismatch": 22,
+        "CorrectAtT0": 28,
+        "SchemaHallucinationError": 14,
+        "EmptyResult": 8,
+        "CypherSyntaxError": 3
+      },
+      "recovered_error_counts": {}
+    },
+    {
+      "system": "PyTorch Seq2Seq + Self-Healing (t=1..3)",
+      "total_queries": 75,
+      "ex_t0": 0.3733,
+      "ex_final": 0.44,
+      "vsr_t0": 0.96,
+      "vsr_final": 0.96,
+      "shr_t0": 0.1867,
+      "shr_final": 0.0533,
+      "err_t0": 0.1067,
+      "err_final": 0.0933,
+      "mean_repair_turns": 0.32,
+      "mean_latency_ms": 177.669,
+      "mean_prompt_tokens": 106.25,
+      "mean_completion_tokens": 36.44,
+      "estimated_cost_usd_per_1k": 0.0,
+      "per_domain_ex_final": {
+        "AcademicCitations": 0.52,
+        "BiomedicalKG": 0.24,
+        "EnterpriseOrg": 0.56
+      },
+      "initial_error_counts": {
+        "SemanticMismatch": 22,
+        "CorrectAtT0": 28,
+        "SchemaHallucinationError": 14,
+        "EmptyResult": 8,
+        "CypherSyntaxError": 3
+      },
+      "recovered_error_counts": {
+        "EmptyResult": 4,
+        "SchemaHallucinationError": 1
+      }
+    }
+  ],
+  "turn_trajectory": [
+    {
+      "system": "ZeroShot Baseline (t=0)",
+      "turn": 0,
+      "total": 75,
+      "ex_rate": 0.0533,
+      "vsr_rate": 1.0,
+      "shr_rate": 0.4933,
+      "err_rate": 0.0,
+      "mean_latency_ms": 1.149
+    },
+    {
+      "system": "ZeroShot Baseline (t=0)",
+      "turn": 1,
+      "total": 75,
+      "ex_rate": 0.0533,
+      "vsr_rate": 1.0,
+      "shr_rate": 0.4933,
+      "err_rate": 0.0,
+      "mean_latency_ms": 1.149
+    },
+    {
+      "system": "ZeroShot Baseline (t=0)",
+      "turn": 2,
+      "total": 75,
+      "ex_rate": 0.0533,
+      "vsr_rate": 1.0,
+      "shr_rate": 0.4933,
+      "err_rate": 0.0,
+      "mean_latency_ms": 1.149
+    },
+    {
+      "system": "ZeroShot Baseline (t=0)",
+      "turn": 3,
+      "total": 75,
+      "ex_rate": 0.0533,
+      "vsr_rate": 1.0,
+      "shr_rate": 0.4933,
+      "err_rate": 0.0,
+      "mean_latency_ms": 1.149
+    },
+    {
+      "system": "ZeroShot + Self-Healing (t=1..3)",
+      "turn": 0,
+      "total": 75,
+      "ex_rate": 0.0533,
+      "vsr_rate": 1.0,
+      "shr_rate": 0.4933,
+      "err_rate": 0.0,
+      "mean_latency_ms": 1.134
+    },
+    {
+      "system": "ZeroShot + Self-Healing (t=1..3)",
+      "turn": 1,
+      "total": 75,
+      "ex_rate": 0.08,
+      "vsr_rate": 1.0,
+      "shr_rate": 0.1467,
+      "err_rate": 0.0,
+      "mean_latency_ms": 1.487
+    },
+    {
+      "system": "ZeroShot + Self-Healing (t=1..3)",
+      "turn": 2,
+      "total": 75,
+      "ex_rate": 0.08,
+      "vsr_rate": 1.0,
+      "shr_rate": 0.0667,
+      "err_rate": 0.0,
+      "mean_latency_ms": 1.553
+    },
+    {
+      "system": "ZeroShot + Self-Healing (t=1..3)",
+      "turn": 3,
+      "total": 75,
+      "ex_rate": 0.08,
+      "vsr_rate": 1.0,
+      "shr_rate": 0.0667,
+      "err_rate": 0.0,
+      "mean_latency_ms": 1.553
+    },
+    {
+      "system": "PyTorch Seq2Seq Fine-Tuned (t=0)",
+      "turn": 0,
+      "total": 75,
+      "ex_rate": 0.3733,
+      "vsr_rate": 0.96,
+      "shr_rate": 0.1867,
+      "err_rate": 0.1067,
+      "mean_latency_ms": 177.429
+    },
+    {
+      "system": "PyTorch Seq2Seq Fine-Tuned (t=0)",
+      "turn": 1,
+      "total": 75,
+      "ex_rate": 0.3733,
+      "vsr_rate": 0.96,
+      "shr_rate": 0.1867,
+      "err_rate": 0.1067,
+      "mean_latency_ms": 177.429
+    },
+    {
+      "system": "PyTorch Seq2Seq Fine-Tuned (t=0)",
+      "turn": 2,
+      "total": 75,
+      "ex_rate": 0.3733,
+      "vsr_rate": 0.96,
+      "shr_rate": 0.1867,
+      "err_rate": 0.1067,
+      "mean_latency_ms": 177.429
+    },
+    {
+      "system": "PyTorch Seq2Seq Fine-Tuned (t=0)",
+      "turn": 3,
+      "total": 75,
+      "ex_rate": 0.3733,
+      "vsr_rate": 0.96,
+      "shr_rate": 0.1867,
+      "err_rate": 0.1067,
+      "mean_latency_ms": 177.429
+    },
+    {
+      "system": "PyTorch Seq2Seq + Self-Healing (t=1..3)",
+      "turn": 0,
+      "total": 75,
+      "ex_rate": 0.3733,
+      "vsr_rate": 0.96,
+      "shr_rate": 0.1867,
+      "err_rate": 0.1067,
+      "mean_latency_ms": 177.333
+    },
+    {
+      "system": "PyTorch Seq2Seq + Self-Healing (t=1..3)",
+      "turn": 1,
+      "total": 75,
+      "ex_rate": 0.4133,
+      "vsr_rate": 0.96,
+      "shr_rate": 0.0667,
+      "err_rate": 0.1067,
+      "mean_latency_ms": 177.607
+    },
+    {
+      "system": "PyTorch Seq2Seq + Self-Healing (t=1..3)",
+      "turn": 2,
+      "total": 75,
+      "ex_rate": 0.44,
+      "vsr_rate": 0.96,
+      "shr_rate": 0.0533,
+      "err_rate": 0.0933,
+      "mean_latency_ms": 177.664
+    },
+    {
+      "system": "PyTorch Seq2Seq + Self-Healing (t=1..3)",
+      "turn": 3,
+      "total": 75,
+      "ex_rate": 0.44,
+      "vsr_rate": 0.96,
+      "shr_rate": 0.0533,
+      "err_rate": 0.0933,
+      "mean_latency_ms": 177.669
+    }
+  ]
+}

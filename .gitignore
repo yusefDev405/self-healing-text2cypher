@@ -1,0 +1,43 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Environments & secrets
+.venv/
+venv/
+env/
+.env
+*.env.local
+
+# Model checkpoints & large binaries
+*.pt
+*.pth
+*.bin
+*.safetensors
+checkpoints/
+outputs/
+wandb/
+mlruns/
+
+# Neo4j local runtime data
+neo4j_data/
+neo4j_logs/
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
